@@ -28,24 +28,24 @@ motion sensor is needed. See [docs/03-power-model.md](docs/03-power-model.md).
 
 ## Repository layout
 
-| Path | What's in it |
-|---|---|
-| [docs/01-background.md](docs/01-background.md) | ZWIM / ZEN8 reference product and why this project exists |
-| [docs/02-bench.md](docs/02-bench.md) | Bench requirements and what to buy in Korea |
-| [docs/03-power-model.md](docs/03-power-model.md) | Physics: force → stretch → work → watts; stroke detection |
-| [docs/04-hardware.md](docs/04-hardware.md) | Parts list, wiring, assembly, safety |
-| [docs/05-ble-cycling-power.md](docs/05-ble-cycling-power.md) | How swim metrics map onto the BLE Cycling Power profile |
-| [docs/06-dev-setup.md](docs/06-dev-setup.md) | macOS toolchain, flashing, calibration workflow |
-| [firmware/](firmware/) | PlatformIO project for the Seeed XIAO ESP32-S3 |
-| [firmware/lib/swimpower/](firmware/lib/swimpower/) | Hardware-independent power math (unit-tested on the host) |
-| [tools/calibrate_band.py](tools/calibrate_band.py) | Fits a band's force/stretch table from measurements |
+| Path                                                         | What's in it                                              |
+| ------------------------------------------------------------ | --------------------------------------------------------- |
+| [docs/01-background.md](docs/01-background.md)               | ZWIM / ZEN8 reference product and why this project exists |
+| [docs/02-bench.md](docs/02-bench.md)                         | Bench requirements and what to buy in Korea               |
+| [docs/03-power-model.md](docs/03-power-model.md)             | Physics: force → stretch → work → watts; stroke detection |
+| [docs/04-hardware.md](docs/04-hardware.md)                   | Parts list, wiring, assembly, safety                      |
+| [docs/05-ble-cycling-power.md](docs/05-ble-cycling-power.md) | How swim metrics map onto the BLE Cycling Power profile   |
+| [docs/06-dev-setup.md](docs/06-dev-setup.md)                 | macOS toolchain, flashing, calibration workflow           |
+| [firmware/](firmware/)                                       | PlatformIO project for the Seeed XIAO ESP32-S3            |
+| [firmware/lib/swimpower/](firmware/lib/swimpower/)           | Hardware-independent power math (unit-tested on the host) |
+| [tools/calibrate_band.py](tools/calibrate_band.py)           | Fits a band's force/stretch table from measurements       |
 
 ## Status
 
 - [x] Concept, physics model and BLE mapping
 - [x] Firmware skeleton: dual HX711, band model, stroke detection, BLE power meter
 - [x] Host unit tests for the power math
-- [ ] Hardware ordered and assembled
+- [x] Hardware ordered and assembled
 - [ ] Load cells calibrated, bands calibrated
 - [ ] Stroke detection thresholds tuned on real pulls
 - [ ] Paired with Garmin / Zwift

@@ -14,7 +14,7 @@
 #include "PowerCombiner.h"
 #include "SidePipeline.h"
 #include "bands.h"
-#include "config.h"
+#include "app_config.h"
 
 using swimpower::BandModel;
 using swimpower::PowerCombiner;
@@ -57,8 +57,10 @@ void applyBandSet(size_t idx) {
 
 void loadCalibration() {
   prefs.begin("swim", true);
-  cellL.setCalFactor(prefs.getFloat("calL", kDefaultCalLeft));
-  cellR.setCalFactor(prefs.getFloat("calR", kDefaultCalRight));
+  const float calL = prefs.getFloat("calL", kDefaultCalLeft);
+  const float calR = prefs.getFloat("calR", kDefaultCalRight);
+  cellL.setCalFactor(calL > 0.0f ? calL : kDefaultCalLeft);
+  cellR.setCalFactor(calR > 0.0f ? calR : kDefaultCalRight);
   if (prefs.isKey("tareL")) cellL.setTareOffset(prefs.getLong("tareL"));
   if (prefs.isKey("tareR")) cellR.setTareOffset(prefs.getLong("tareR"));
   activeSet = prefs.getUInt("band", bands::kDefaultSet);
@@ -177,6 +179,10 @@ void handleCommand(String line) {
     HX711_ADC& cell = sideChar == 'L' ? cellL : cellR;
     cell.refreshDataSet();
     const float factor = cell.getNewCalibration(kg);
+    if (factor <= 0.0f) {
+      Serial.printf("cal %c failed (no load detected) — hang the mass and retry\n", sideChar);
+      return;
+    }
     Serial.printf("cal %c factor %.2f (use `save` to keep)\n", sideChar, factor);
   } else if (line == "stream on") {
     streaming = true;

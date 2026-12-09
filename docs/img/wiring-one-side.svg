@@ -126,7 +126,7 @@
   <!-- ===================== NOTES ===================== -->
   <rect x="40" y="705" width="1120" height="100" rx="8" fill="#f3f4f6"/>
   <g font-size="13" fill="#1f2937">
-    <text x="60" y="730">• <tspan font-weight="600">Tension:</tspan> the seller notes green/white swap when the cell is pulled. If force reads negative, swap A+/A− or set kSignLeft = −1 in config.h.</text>
+    <text x="60" y="730">• <tspan font-weight="600">Tension:</tspan> the seller notes green/white swap when the cell is pulled. If force reads negative, swap A+/A− or set kSignLeft = −1 in app_config.h.</text>
     <text x="60" y="752">• <tspan font-weight="600">Power at 3.3 V:</tspan> keep HX711 VCC on 3V3 (not 5V) so DT stays at 3.3 V logic. The cell is rated 5–12 V excitation; 3.3 V just gives a smaller signal.</text>
     <text x="60" y="774">• <tspan font-weight="600">Second side:</tspan> identical cell + HX711, sharing 3V3 and GND; its SCK → D2, DT → D3.</text>
     <text x="60" y="796">• <tspan font-weight="600">Battery:</tspan> LiPo to the BAT+/BAT− pads under the XIAO (check polarity). Shield wire to GND.</text>

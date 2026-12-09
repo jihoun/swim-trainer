@@ -26,7 +26,7 @@ gone, search the Korean term in the last column.
 **Cheaper/faster board alternative:** ESP32-S3 Super Mini,
 [9458962970](https://www.coupang.com/vp/products/9458962970), ₩13,500, next-day
 delivery. It works, but it has no battery charger and different pin labels:
-use GPIO numbers in `config.h` (GPIO1–4 match the wiring below) and run it from
+use GPIO numbers in `app_config.h` (GPIO1–4 match the wiring below) and run it from
 a USB power bank.
 
 Bands: you'll calibrate each cord anyway, so brand doesn't matter. Prefer
@@ -67,9 +67,9 @@ Load cell → HX711 (colour code from the 8863760189 listing; verify on your cel
 
 The seller notes green and white swap when the cell is used in tension (pulled),
 which is how we use it. If force reads negative when pulling, swap A+ and A−, or flip the sign in
-`config.h` (`kSignLeft` / `kSignRight`).
+`app_config.h` (`kSignLeft` / `kSignRight`).
 
-Pins are defined in `firmware/src/config.h`.
+Pins are defined in `firmware/src/app_config.h`.
 
 ## Mechanical chain
 

@@ -66,7 +66,7 @@ When not streaming, every detected stroke is printed:
 
 `stream on` during a real set, save the CSV, and check that each pull crosses
 `on_threshold` and drops below `off_threshold` between strokes. Adjust in
-`config.h`.
+`app_config.h`.
 
 ## Working with Claude
 
