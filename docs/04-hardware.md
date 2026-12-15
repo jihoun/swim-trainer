@@ -17,6 +17,7 @@ gone, search the Korean term in the last column.
 | 1 | **LiPo 3.7 V 1000 mAh** | [8811088847](https://www.coupang.com/vp/products/8811088847) | ₩14,900 | 503450, JST-PH 2.0 lead; solder to the XIAO battery pads, observe polarity |
 | 1 | **Bench: 3-in-1 soft plyo box 40×50×60 cm** | [8785454056](https://www.coupang.com/vp/products/8785454056) | ₩40,250 | See [02-bench.md](02-bench.md) |
 | 1 | Small enclosure | — | — | 3D-printed or a project box, hung at the door |
+| ≥9 | **Screw terminals, 2.54 mm** (2P/3P/4P mix) | [7944938338](https://www.coupang.com/vp/products/7944938338) | — | 150V 6A; for carrier PCB J1 (4+4 cell wires + shared GND). *2.54mm 터미널 블록* |
 | — | Shielded 4-core cable (~1 m ×2), pin headers, heat-shrink | — | — | Load cell → HX711, if the cell's own lead is too short |
 | — | USB-C **data** cable | — | — | Charge-only cables are the #1 "Mac can't see board" cause |
 
@@ -70,6 +71,16 @@ which is how we use it. If force reads negative when pulling, swap A+ and A−, 
 `app_config.h` (`kSignLeft` / `kSignRight`).
 
 Pins are defined in `firmware/src/app_config.h`.
+
+If the right channel shows a wild sample rate or never registers load, work
+through [07-hx711-right-troubleshoot.md](07-hx711-right-troubleshoot.md).
+
+## Carrier PCB
+
+A pluggable carrier that sockets the XIAO and both HX711s, with screw
+terminals for the two load cells, lives in [`hardware/pcb/`](../hardware/pcb/).
+Footprints are **assumed** until the real boards are measured — see that
+folder’s README before ordering Gerbers.
 
 ## Mechanical chain
 

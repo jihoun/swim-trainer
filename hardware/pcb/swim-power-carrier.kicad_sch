@@ -1,0 +1,26 @@
+(kicad_sch
+  (version 20231120)
+  (generator "swim-trainer-generate_pcb.py")
+  (uuid "179025a8-ef78-4726-bd8c-b65c6dd68bd8")
+  (paper "A4")
+  (title_block
+    (title "SwimPower carrier")
+    (date "2026-12-13")
+    (rev "0.2")
+    (company "swim-trainer")
+    (comment 1 "Vertical stack: HX711 L, HX711 R, XIAO — matches ref/layout-photo.jpg")
+    (comment 2 "J1: 9× 2.54 mm screw terminals (Coupang 7944938338) — 4+4 cell + shared GND")
+  )
+  (lib_symbols)
+  (text "SwimPower carrier v0.2"
+    (exclude_from_sim no) (at 25 18 0)
+    (effects (font (size 3 3)) (justify left bottom))
+    (uuid "d2de6d22-ce6e-4f49-9db3-20764699999b")
+  )
+  (text "Layout (top→bottom, as photo)\n  U2 HX711 LEFT cell\n  U3 HX711 RIGHT cell\n  U1 XIAO ESP32-S3 (USB down)\n\nHX711 digital silk (real XFW boards, top→bottom)\n  GND, DT, SCK, VCC\n\nJ1 screw terminals left edge (top→bottom)\n  1–4  Cell L: E+ E− A− A+  (red blk wht grn)\n  5–8  Cell R: E+ E− A− A+\n  9    GND  (both shields)\n  Order matches HX711 analog silk.\n\nU1 wiring\n  3V3 → U2.VCC, U3.VCC, C1, C2\n  GND → U2.GND, U3.GND, J1.9\n  D0 → U2.SCK   D1 → U2.DT\n  D2 → U3.SCK   D3 → U3.DT\n\nBattery stays on XIAO BAT+/BAT− pads."
+    (exclude_from_sim no) (at 25 28 0)
+    (effects (font (size 1.4 1.4)) (justify left top))
+    (uuid "9f4e0ed2-6d24-43e7-9e4a-ce43549ee7df")
+  )
+  (sheet_instances (path "/" (page "1")))
+)

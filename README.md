@@ -36,6 +36,8 @@ motion sensor is needed. See [docs/03-power-model.md](docs/03-power-model.md).
 | [docs/04-hardware.md](docs/04-hardware.md)                   | Parts list, wiring, assembly, safety                      |
 | [docs/05-ble-cycling-power.md](docs/05-ble-cycling-power.md) | How swim metrics map onto the BLE Cycling Power profile   |
 | [docs/06-dev-setup.md](docs/06-dev-setup.md)                 | macOS toolchain, flashing, calibration workflow           |
+| [docs/07-hx711-right-troubleshoot.md](docs/07-hx711-right-troubleshoot.md) | Multimeter checklist when the right HX711 misbehaves |
+| [hardware/pcb/](hardware/pcb/)                               | Carrier PCB (XIAO + 2× HX711 + load-cell terminals)       |
 | [firmware/](firmware/)                                       | PlatformIO project for the Seeed XIAO ESP32-S3            |
 | [firmware/lib/swimpower/](firmware/lib/swimpower/)           | Hardware-independent power math (unit-tested on the host) |
 | [tools/calibrate_band.py](tools/calibrate_band.py)           | Fits a band's force/stretch table from measurements       |

@@ -68,7 +68,7 @@
     <circle cx="642" cy="260" r="7"/><circle cx="642" cy="300" r="7"/><circle cx="642" cy="340" r="7"/><circle cx="642" cy="380" r="7"/>
   </g>
   <g font-size="13" font-weight="600" fill="#ffffff" text-anchor="end">
-    <text x="628" y="265">VCC</text><text x="628" y="305">SCK</text><text x="628" y="345">DT</text><text x="628" y="385">GND</text>
+    <text x="628" y="265">GND</text><text x="628" y="305">DT</text><text x="628" y="345">SCK</text><text x="628" y="385">VCC</text>
   </g>
   <!-- rate pad -->
   <rect x="604" y="420" width="36" height="16" rx="2" fill="#d4a017" stroke="#7c5c0a"/>
@@ -78,24 +78,24 @@
   <text x="560" y="640" font-size="12" fill="#4b5563" text-anchor="middle">Set the RATE pad to 80 Hz · B± unused</text>
 
   <!-- ===================== HX711 → XIAO WIRES ===================== -->
-  <!-- SCK, DT straight across -->
-  <line x1="649" y1="300" x2="865" y2="300" stroke="#2563eb" stroke-width="4"/>
-  <line x1="649" y1="340" x2="865" y2="340" stroke="#f59e0b" stroke-width="4"/>
-  <text x="760" y="293" font-size="12" fill="#2563eb" text-anchor="middle">SCK → D0</text>
-  <text x="760" y="333" font-size="12" fill="#b45309" text-anchor="middle">DT → D1</text>
-  <!-- VCC → 3V3 over the top -->
-  <polyline points="649,260 700,260 700,190 1080,190 1080,380 1035,380" fill="none" stroke="#e11d48" stroke-width="4" stroke-linejoin="round"/>
-  <text x="890" y="182" font-size="12" fill="#e11d48" text-anchor="middle">VCC → 3V3</text>
-  <!-- GND under the bottom, with a hop over 3V3 -->
-  <path d="M649,380 L690,380 L690,680 L1110,680 L1110,340 L1090,340 A10,10 0 0 0 1070,340 L1035,340" fill="none" stroke="#111827" stroke-width="4" stroke-linejoin="round"/>
+  <!-- Real XFW silk top→bottom: GND, DT, SCK, VCC -->
+  <polyline points="649,300 760,300 760,340 865,340" fill="none" stroke="#f59e0b" stroke-width="4" stroke-linejoin="round"/>
+  <polyline points="649,340 720,340 720,300 865,300" fill="none" stroke="#2563eb" stroke-width="4" stroke-linejoin="round"/>
+  <text x="790" y="328" font-size="12" fill="#b45309" text-anchor="middle">DT → D1</text>
+  <text x="790" y="288" font-size="12" fill="#2563eb" text-anchor="middle">SCK → D0</text>
+  <!-- VCC (bottom digital) → 3V3 -->
+  <polyline points="649,380 780,380 780,380 1035,380" fill="none" stroke="#e11d48" stroke-width="4" stroke-linejoin="round"/>
+  <text x="890" y="372" font-size="12" fill="#e11d48" text-anchor="middle">VCC → 3V3</text>
+  <!-- GND (top digital) → GND -->
+  <path d="M649,260 L690,260 L690,680 L1110,680 L1110,340 L1035,340" fill="none" stroke="#111827" stroke-width="4" stroke-linejoin="round"/>
   <text x="915" y="672" font-size="12" fill="#111827" text-anchor="middle">GND → GND</text>
   <circle cx="690" cy="470" r="5" fill="#111827"/>
 
   <!-- second side stubs -->
-  <line x1="735" y1="380" x2="865" y2="380" stroke="#2563eb" stroke-width="3" stroke-dasharray="6 5"/>
+  <line x1="735" y1="400" x2="865" y2="380" stroke="#2563eb" stroke-width="3" stroke-dasharray="6 5"/>
   <line x1="735" y1="420" x2="865" y2="420" stroke="#f59e0b" stroke-width="3" stroke-dasharray="6 5"/>
-  <text x="740" y="373" font-size="11" fill="#2563eb">to right HX711 SCK</text>
-  <text x="740" y="413" font-size="11" fill="#b45309">to right HX711 DT</text>
+  <text x="740" y="412" font-size="11" fill="#2563eb">to right HX711 SCK</text>
+  <text x="740" y="438" font-size="11" fill="#b45309">to right HX711 DT</text>
 
   <!-- ===================== XIAO ESP32-S3 ===================== -->
   <rect x="925" y="230" width="50" height="26" rx="5" fill="#9ca3af" stroke="#4b5563"/>
