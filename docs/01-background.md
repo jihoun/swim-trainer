@@ -19,7 +19,8 @@ The ZWIM Smart Trainer is:
   15–35 minute sessions between pool days.
 
 Pricing at pre-order (Oct 2026): £349 trainer + £99/year membership.
-Shipping only to the **UK and US** (Europe next), batch 2 shipping Dec 2026.
+Pre-orders are open in the **UK, US and some European countries** (checked
+Dec 2026). Not in Korea.
 
 ## Why DIY
 
