@@ -1,0 +1,33 @@
+name: Something doesn't work
+description: Firmware, wiring, pairing or docs
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what did you expect?
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options: [Firmware, Load cells or wiring, Bluetooth pairing, Carrier PCB, Docs, Not sure]
+    validations:
+      required: true
+  - type: input
+    id: hardware
+    attributes:
+      label: Your hardware
+      placeholder: XIAO ESP32-S3, 2x HX711 at 80 Hz, S-type 50 kg cells
+  - type: input
+    id: receiver
+    attributes:
+      label: Watch or app (for pairing problems)
+      placeholder: Garmin Forerunner 955, firmware version
+  - type: textarea
+    id: serial
+    attributes:
+      label: Serial output
+      description: The output of the `status` and `rate` commands helps a lot.
+      render: text

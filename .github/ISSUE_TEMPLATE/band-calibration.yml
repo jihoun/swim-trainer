@@ -1,0 +1,49 @@
+name: Share a band calibration
+description: Force and stretch measurements for a swim cord or resistance band
+title: "Band: "
+labels: [band data]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Measure while **stretching** the band, not while letting it go back. Start where it just goes taut.
+        Stand to the side, and stop if the band looks worn.
+  - type: input
+    id: band
+    attributes:
+      label: Brand, model and resistance level
+    validations:
+      required: true
+  - type: input
+    id: length
+    attributes:
+      label: Unstretched length (cm)
+  - type: input
+    id: tool
+    attributes:
+      label: Measured with
+      placeholder: Load cell from this project, or a luggage scale
+    validations:
+      required: true
+  - type: textarea
+    id: points
+    attributes:
+      label: Measurements
+      description: One line per point. If your scale shows kg, multiply by 9.81 to get newtons.
+      value: |
+        stretch_cm,force_n
+        0,0
+        10,
+        20,
+        30,
+        40,
+        50,
+        60,
+      render: text
+    validations:
+      required: true
+  - type: input
+    id: age
+    attributes:
+      label: Band age and room temperature
+      placeholder: 6 months, 21 C

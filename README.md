@@ -4,9 +4,15 @@ A DIY dryland swim trainer with a **swim power meter**: lie on a bench, pull on
 resistance bands, and get live **propulsive watts, stroke rate and left/right
 balance** on a Garmin watch, Zwift or any app that reads a bike power meter.
 
-Inspired by [ZWIM](https://www.zwim.com) (ex-ZEN8), which ships only to the UK
-and US. This project rebuilds the idea with off-the-shelf parts available in
-Korea, plus an ESP32 that pretends to be a dual-sided cycling power meter.
+I'm [Nicolas](https://www.jihoun.com), a software engineer and triathlete in
+Seoul. The trainer I wanted, [ZWIM](https://www.zwim.com) (ex-ZEN8), doesn't ship
+to Korea. So I'm building my own from off-the-shelf parts, plus an ESP32 that
+pretends to be a dual-sided cycling power meter.
+
+**It's a work in progress, and [contributions are welcome](CONTRIBUTING.md)**,
+with or without the hardware.
+
+<!-- TODO: add a photo or short GIF of the real setup here -->
 
 ## How it works
 
@@ -52,7 +58,7 @@ motion sensor is needed. See [docs/03-power-model.md](docs/03-power-model.md).
 - [ ] Stroke detection thresholds tuned on real pulls
 - [ ] Paired with Garmin / Zwift
 
-## Quick start (once the hardware is here)
+## Quick start
 
 ```bash
 cd firmware
@@ -61,3 +67,31 @@ pio device monitor         # serial console: commands, live CSV
 ```
 
 Then follow the calibration steps in [docs/06-dev-setup.md](docs/06-dev-setup.md).
+
+No hardware yet? The power math has unit tests that run on your computer:
+
+```bash
+cd firmware
+pio test -e native
+```
+
+## Safety
+
+You are pulling hard on stretched rubber attached to a door. If a band or anchor
+fails, it whips back towards your face. Read the safety notes in
+[docs/04-hardware.md](docs/04-hardware.md) first, inspect your bands, and build
+and use this at your own risk.
+
+## Accuracy
+
+The band tables in the firmware are placeholders until you calibrate your own
+bands. Even then, use the watts to follow your own progress. They can't be
+compared with other trainers or with swimming in water.
+
+## License
+
+- Code and docs: [MIT](LICENSE)
+- Hardware design files in `hardware/`: [CERN-OHL-P-2.0](hardware/LICENSE)
+
+This is an independent project. It is not affiliated with or endorsed by ZWIM,
+Garmin or Zwift, whose names belong to their owners.
